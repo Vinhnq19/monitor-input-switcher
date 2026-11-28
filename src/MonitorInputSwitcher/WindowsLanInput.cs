@@ -11,6 +11,8 @@ internal sealed class WindowsLanInput : IDisposable
 {
     internal const int RawMessage = 0x00FF;
     internal const int SessionMessage = 0x02B1;
+    private const int KeyboardHook = 13;
+    private const int InvalidHookHandle = 1404;
     private static readonly nuint InjectionTag = 0x4D495331;
     private readonly HookProc _keyboard;
     private readonly HookProc _mouse;
@@ -56,7 +58,7 @@ internal sealed class WindowsLanInput : IDisposable
             }
             _ = WTSRegisterSessionNotification(_input.Handle, 0);
             var module = GetModuleHandle(null);
-            _keyboardHook = SetWindowsHookEx(13, _keyboard, module, 0);
+            _keyboardHook = SetWindowsHookEx(KeyboardHook, _keyboard, module, 0);
             _mouseHook = SetWindowsHookEx(14, _mouse, module, 0);
             if (_keyboardHook == 0 || _mouseHook == 0)
             {
@@ -82,6 +84,24 @@ internal sealed class WindowsLanInput : IDisposable
     public static int VirtualKey(int code, int flags) =>
         (flags & 4) != 0 ? code : (int)MapVirtualKey((uint)(code | ((flags & 1) != 0 ? 0xE000 : 0)), 3);
     public static void Lock() => _ = LockWorkStation();
+
+    public bool PrioritizeKeyboardCapture()
+    {
+        // Windows adds hooks at the head of the chain. A local IME may have registered
+        // after KVM startup, so renew our place before the PC starts forwarding keys.
+        nint next = SetWindowsHookEx(KeyboardHook, _keyboard, GetModuleHandle(null), 0);
+        if (next == 0)
+        {
+            return false;
+        }
+        if (_keyboardHook != 0 && !UnhookWindowsHookEx(_keyboardHook) && Marshal.GetLastWin32Error() != InvalidHookHandle)
+        {
+            UnhookWindowsHookEx(next);
+            return false;
+        }
+        _keyboardHook = next;
+        return true;
+    }
 
     public static bool IsDefaultDesktop()
     {
@@ -258,7 +278,7 @@ internal sealed class WindowsLanInput : IDisposable
     private delegate nint HookProc(int code, nint message, nint data);
 
     [DllImport("user32.dll", EntryPoint = "SetWindowsHookExW", SetLastError = true)] private static extern nint SetWindowsHookEx(int kind, HookProc callback, nint module, uint thread);
-    [DllImport("user32.dll")] private static extern bool UnhookWindowsHookEx(nint hook);
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool UnhookWindowsHookEx(nint hook);
     [DllImport("user32.dll")] private static extern nint CallNextHookEx(nint hook, int code, nint message, nint data);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] private static extern nint GetModuleHandle(string? name);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool RegisterRawInputDevices(ref RawRegistration devices, uint count, uint size);

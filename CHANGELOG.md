@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Renew the PC keyboard hook at KVM handoff so a local input method cannot intercept forwarded keystrokes ahead of it.
 - Fixed File Explorer destination detection when pasting files from the paired computer.
 - Added two-way Explorer file and folder copy/cut over paired LAN connections and a new Windows app icon.
 - Added the LAN pairing foundation with single-use invitations, Windows-managed keys, mutually authenticated TLS and revocable peer trust.

@@ -671,6 +671,12 @@ internal sealed class LanInputController : IAsyncDisposable
             Release(notify: true);
             return;
         }
+        if (_options.KeyboardFollows && !_native.PrioritizeKeyboardCapture())
+        {
+            Release(notify: true);
+            SetStatus(LanInputStatus.CaptureFailed);
+            return;
+        }
         if (!_native.Park(LanGeometry.AtEdge(_selected.Bounds, _options.Edge, _pendingRatio, 0)))
         {
             Release(notify: true);

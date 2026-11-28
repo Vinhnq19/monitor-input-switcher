@@ -28,7 +28,7 @@ Ghi phiên bản EXE và Windows, cách kết nối mạng, độ phân giải, 
 | Ghép nối | Thử khám phá và nhập IP thủ công. Mã đã dùng và mã hết hạn phải bị từ chối. Thu hồi trên laptop rồi thử kết nối lại. |
 | Bốn hướng và DPI | Thử trái, phải, trên, dưới với laptop ở một tỉ lệ DPI khác PC. Con trỏ đến đúng cạnh và đúng vị trí tương đối. Mép nối với màn hình Windows khác và vùng bảo vệ phải xử lý đúng. |
 | Gõ nhanh | Gõ cùng một đoạn dài ở PC và khi điều khiển laptop. So sánh ký tự, khoảng trắng và vị trí con trỏ. Thử Backspace, Delete, Enter, Tab, phím mũi tên, tổ hợp Ctrl và giữ phím để lặp. |
-| Tiếng Việt | Trên laptop, thử UniKey với Telex và VNI, rồi thử Microsoft Vietnamese IME. Ghi lại bộ gõ, bố cục Windows và ứng dụng nhận input. Kiểm tra Caps Lock và Num Lock ở cả hai máy. |
+| Tiếng Việt | Bật UniKey ở chế độ V trên cả hai máy. Mở UniKey trên PC sau khi bật KVM, chuyển sang laptop và dùng bàn phím PC gõ `tieengs Vieetj` trong Notepad. Cần ra `tiếng Việt` trong lượt gõ đầu tiên. Chuyển về PC và lặp lại để xác nhận UniKey cục bộ cũng nhận phím. Thử thêm VNI và Microsoft Vietnamese IME trên laptop. |
 | Chuột | Thử click, double click, chuột giữa, cuộn dọc/ngang và kéo thả trong từng máy. Giữ nút chuột trong khi đẩy đến mép. Thử chế độ khóa mép và tạm dừng toàn màn hình. |
 | Mất Wi-Fi | Giữ một modifier hoặc nút chuột khi đang điều khiển laptop rồi ngắt Wi-Fi. Kiểm tra PC tự lấy lại input và laptop nhả trạng thái phiên. Khôi phục Wi-Fi, thử lại với IP DHCP mới. |
 | Windows và quyền cao | Sau khi chuyển qua lại, mở Device Manager, Task Manager, Settings và đổi cửa sổ liên tục. Thử foreground quyền cao và hộp thoại UAC. Xác nhận đường thoát hệ thống và phím khẩn cấp còn dùng được. |
